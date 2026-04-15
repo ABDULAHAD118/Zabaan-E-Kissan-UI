@@ -1,5 +1,7 @@
-import React from "react";
-import Image from "next/image";
+"use client";
+
+import React, { useEffect, useRef } from "react";
+import QRCode from "qrcode";
 
 interface CTASectionProps {
   apkUrl: string;
@@ -15,6 +17,37 @@ interface CTASectionProps {
 }
 
 const CTASection: React.FC<CTASectionProps> = ({ text, apkUrl }) => {
+  const canvasRef = useRef<HTMLCanvasElement>(null);
+  const logoRef = useRef<HTMLImageElement>(null);
+
+  useEffect(() => {
+    const canvas = canvasRef.current;
+    const logo = logoRef.current;
+    if (!canvas) return;
+
+    const qrSize = 180;
+    const logoSize = 40;
+    const logoPosition = (qrSize - logoSize) / 2;
+
+    QRCode.toCanvas(canvas, apkUrl, {
+      width: qrSize,
+      margin: 1,
+      color: {
+        dark: "#000000",
+        light: "#ffffff",
+      },
+    }).then(() => {
+      if (logo && logo.complete) {
+        const ctx = canvas.getContext("2d");
+        if (ctx) {
+          ctx.fillStyle = "#ffffff";
+          ctx.fillRect(logoPosition - 2, logoPosition - 2, logoSize + 4, logoSize + 4);
+          ctx.drawImage(logo, logoPosition, logoPosition, logoSize, logoSize);
+        }
+      }
+    });
+  }, [apkUrl]);
+
   return (
     <section id="download" className="bg-gray-50 py-20 dark:bg-gray-900">
       <div className="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
@@ -49,12 +82,27 @@ const CTASection: React.FC<CTASectionProps> = ({ text, apkUrl }) => {
                 {text.qrDescription}
               </p>
               <div className="mx-auto mt-4 w-fit rounded-xl border border-gray-200 bg-white p-3 dark:border-gray-600 dark:bg-gray-900">
-                <Image
-                  src="/QR-Code-Apk.png"
-                  alt={text.qrAlt}
-                  width={180}
-                  height={180}
-                  className="h-[180px] w-[180px]"
+                <canvas ref={canvasRef} width={180} height={180} />
+                <img
+                  ref={logoRef}
+                  src="/Zabaan-E-Kissan.png"
+                  alt="Logo"
+                  style={{ display: "none" }}
+                  onLoad={() => {
+                    const canvas = canvasRef.current;
+                    const logo = logoRef.current;
+                    if (canvas && logo) {
+                      const qrSize = 180;
+                      const logoSize = 40;
+                      const logoPosition = (qrSize - logoSize) / 2;
+                      const ctx = canvas.getContext("2d");
+                      if (ctx) {
+                        ctx.fillStyle = "#ffffff";
+                        ctx.fillRect(logoPosition - 2, logoPosition - 2, logoSize + 4, logoSize + 4);
+                        ctx.drawImage(logo, logoPosition, logoPosition, logoSize, logoSize);
+                      }
+                    }
+                  }}
                 />
               </div>
               <p className="mt-4 text-sm text-gray-500 dark:text-gray-400">
