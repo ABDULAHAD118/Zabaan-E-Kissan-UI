@@ -1,7 +1,8 @@
 export type Theme = "light" | "dark";
 
+// Release page, not an asset URL: the APK file name changes with every build.
 export const APK_URL =
-  "https://github.com/ABDULAHAD118/Zabaan-E-Kissan-UI/releases/download/Agriculture/Zabaan-E-Kissan.apk";
+  "https://github.com/ABDULAHAD118/Zabaan-E-Kissan-App/releases/latest";
 
 export const content = {
   en: {
@@ -45,7 +46,7 @@ export const content = {
     features: {
       heading: "Built Around Real Farming Workflows",
       subheading:
-        "Three focused modules designed for fast, practical field decisions.",
+        "Focused modules designed for fast, practical field decisions.",
       items: [
         {
           icon: "🦠",
@@ -83,6 +84,18 @@ export const content = {
             "Filter by crop and city, then share prices with other members.",
           ],
         },
+        {
+          icon: "🔐",
+          title: "Accounts & Auto Updates",
+          description:
+            "Save your work to a free account and always run the newest version of the app.",
+          points: [
+            "Free account with email verification; scans and chats are saved.",
+            "Try as a guest: 3 free scans and 10 chat messages.",
+            "Disease scan tells you when a photo is not a plant.",
+            "The app checks for new versions and installs updates with a changelog.",
+          ],
+        },
       ],
     },
     about: {
@@ -94,6 +107,8 @@ export const content = {
         "Dark mode support for better readability in low-light use",
         "Practical recommendations after disease prediction",
         "Market units shown by commodity: kg, dozen, or 100 pieces",
+        "Free account keeps your scans and chats saved",
+        "In-app updates so you always have the latest version",
       ],
       workflowHeading: "How Farmers Use the App",
       steps: [
@@ -124,7 +139,7 @@ export const content = {
       description:
         "Download the Android app and start using disease detection, bilingual AI support, remote sensing, and crop price tracking in one platform.",
       qrHeading: "Scan QR to download on Android",
-      qrDescription: "Open your camera, scan, and install instantly.",
+      qrDescription: "Open your camera, scan, and download the latest APK.",
       qrAlt: "QR code to download the Zabaan-E-Kissan Android app",
       fallback: "Or use the button on the left.",
       button: "Download App",
@@ -146,6 +161,7 @@ export const content = {
         { name: "Download Android App", href: APK_URL },
         { name: "Bilingual Support", href: "/#home" },
         { name: "Dark Mode UI", href: "/#home" },
+        { name: "Automatic Updates", href: "/#modules" },
         { name: "Daily Price Updates", href: "/#modules" },
       ],
       connectLinks: [
