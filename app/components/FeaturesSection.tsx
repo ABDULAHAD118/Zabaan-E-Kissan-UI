@@ -45,7 +45,7 @@ const FeaturesSection: React.FC<FeaturesSectionProps> = ({ text }) => {
           </p>
         </div>
 
-        <div className="grid gap-8 md:grid-cols-2 xl:grid-cols-3">
+        <div className="grid gap-8 md:grid-cols-2">
           {text.items.map((feature, index) => (
             <FeatureCard
               key={feature.title}
