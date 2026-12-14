@@ -49,6 +49,12 @@ const Footer: React.FC<FooterProps> = ({ text }) => {
           <p>
             &copy; {new Date().getFullYear()} Zabaan-E-Kissan. {text.rightsReserved}
           </p>
+          <p className="mt-2 text-sm">
+            Built by{' '}
+            <a href="https://abdulahadhussain.com" className="underline transition-colors hover:text-white">
+              Abdulahad Hussain
+            </a>
+          </p>
         </div>
       </div>
     </footer>
