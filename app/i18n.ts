@@ -1,5 +1,7 @@
 export type Theme = "light" | "dark";
 
+export const SITE_URL = "https://zabaan-e-kissan.vercel.app";
+
 // Release page, not an asset URL: the APK file name changes with every build.
 export const APK_URL =
   "https://github.com/ABDULAHAD118/Zabaan-E-Kissan-App/releases/latest";
